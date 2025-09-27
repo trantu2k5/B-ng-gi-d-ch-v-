@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bảng giá dịch vụ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at center, #0a0f2c, #000);
+      overflow: hidden;
+      min-height: 100vh;
+    }
+
+    /* Stars */
+    .star { position:absolute;width:2px;height:2px;background:white;border-radius:50%;animation:twinkle 3s infinite alternate;}
+    @keyframes twinkle {from{opacity:0.1;transform:scale(0.5);}to{opacity:1;transform:scale(1.3);}}
+
+    /* Meteor */
+    .meteor {
+      position: absolute;
+      width: 200px; height: 3px;
+      background: linear-gradient(90deg, #ffcc00, #ff4500, transparent);
+      border-radius: 50%;
+      transform: rotate(-30deg);
+      opacity: 0.8;
+      animation: meteor 4s linear infinite;
+    }
+    @keyframes meteor {
+      from { top: -20%; left: 120%; opacity: 1;}
+      to { top: 120%; left: -20%; opacity: 0;}
+    }
+
+    /* Planets */
+    .planet {position:absolute;border-radius:50%;opacity:0.9;animation:drift 120s linear infinite;}
+    @keyframes drift {from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+    .earth {bottom:-80px; left:-120px; width:220px;}
+    .mars {top:-40px; left:-60px; width:120px;}
+    .jupiter {bottom:-100px; right:-160px; width:260px;}
+    .saturn {top:-70px; right:-120px; width:180px;}
+
+    /* Card */
+    .card {
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(12px);
+      border-radius:18px;
+      border:2px solid rgba(255,255,255,0.15);
+      padding:1.5rem;
+      transition:all 0.6s ease;
+      position: relative;
+      overflow: hidden;
+      animation: cardPulse 5s infinite;
+    }
+
+    /* Nhấp nháy kiểu scan line */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: 0;
+      width: 100%;
+      height: 200%;
+      background: linear-gradient(to bottom, transparent 40%, rgba(0,255,229,0.15) 50%, transparent 60%);
+      animation: scan 6s linear infinite;
+    }
+    @keyframes scan {
+      0% { top: -100%;}
+      100% { top: 100%;}
+    }
+
+    /* Pulse glow */
+    @keyframes cardPulse {
+      0%,100% { box-shadow: 0 0 10px rgba(0,255,229,0.3);}
+      50% { box-shadow: 0 0 25px rgba(255,0,222,0.6);}
+    }
+
+    /* Hover */
+    .card:hover {
+      transform: scale(1.07) translateY(-5px);
+      box-shadow: 0 0 30px rgba(0,255,229,0.8), 0 0 60px rgba(255,0,222,0.7);
+    }
+
+    /* Neon wave giữ emoji 🚀 */
+    .title {
+      font-weight: 900;
+      font-size: 3rem;
+      color: #00ffe5;
+      text-shadow: 0 0 20px #00ffe5, 0 0 40px #ff00de;
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+    }
+    .title::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+      animation: shine 3s infinite;
+    }
+    @keyframes shine {
+      0% { left: -100%;}
+      100% { left: 100%;}
+    }
+
+    /* Glow wave cho các tiêu đề dịch vụ */
+    .card h2 span {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(90deg, currentColor, #fff, currentColor);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200%;
+      animation: textWave 4s ease-in-out infinite;
+    }
+    @keyframes textWave {
+      0%,100% { background-position: 0%;}
+      50% { background-position: 100%;}
+    }
+
+    /* Giá tiền nhấp nháy vàng */
+    .price {
+      color:#ffd966;
+      font-weight:600;
+      animation: priceGlow 2s infinite;
+    }
+    @keyframes priceGlow {
+      0%,100% { text-shadow: 0 0 8px #ffd966, 0 0 16px #ffd966; }
+      50% { text-shadow: 0 0 20px #ffea00, 0 0 40px #ffea00; }
+    }
+
+    /* Contact */
+    .contact {
+      color:#ffd966;
+      text-shadow:0 0 8px #ffb347, 0 0 16px #ffb347;
+      animation: pulse 2.5s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1;}
+      50% { opacity: 0.6;}
+    }
+
+    .text-main { color:#b3f0ff; }
+  </style>
+</head>
+<body>
+
+  <!-- Stars -->
+  <script>
+    for (let i = 0; i < 120; i++) {
+      const star = document.createElement("div");
+      star.className = "star";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.animationDuration = (2 + Math.random() * 3) + "s";
+      document.body.appendChild(star);
+    }
+  </script>
+
+  <!-- Meteors -->
+  <div class="meteor" style="animation-delay:0s;"></div>
+  <div class="meteor" style="animation-delay:5s;"></div>
+  <div class="meteor" style="animation-delay:10s;"></div>
+
+  <!-- Planets -->
+  <img src="https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg" class="planet earth" alt="Earth">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg" class="planet mars" alt="Mars">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg" class="planet jupiter" alt="Jupiter">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/9/99/Saturn_from_Cassini_Orbiter_%282004-10-06%29.jpg" class="planet saturn" alt="Saturn">
+
+  <!-- Content -->
+  <div class="flex items-center justify-center p-8 relative z-10">
+    <div class="max-w-7xl w-full">
+      <!-- Title -->
+      <h1 class="text-center mb-6 title">🚀 BẢNG GIÁ DỊCH VỤ</h1>
+
+      <!-- Contact -->
+      <p class="text-center text-2xl mb-10 contact">
+        📱 Liên hệ Zalo: <span class="font-bold">0988792335</span>
+      </p>
+
+      <!-- Grid -->
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- ChatGPT -->
+        <div class="card">
+          <h2 class="flex items-center mb-4">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="ChatGPT" class="w-10 h-10 mr-2">
+            <span class="text-2xl font-bold text-cyan-300">ChatGPT</span>
+          </h2>
+          <p class="text-main">💡 Dùng chung: <span class="price">60k / tháng</span></p>
+          <p class="mt-2 text-main">🔑 Chính chủ:</p>
+          <ul class="ml-4 list-disc text-main">
+            <li>135k / tháng</li>
+            <li>400k / 3 tháng</li>
+            <li>600k / 6 tháng 🎁 CapCut Pro 1 tháng</li>
+            <li>900k / năm 🎁 CapCut Pro 3 tháng</li>
+          </ul>
+        </div>
+
+        <!-- Gemini -->
+        <div class="card">
+          <h2 class="flex items-center mb-4">
+            <img src="https://vatvostudio.vn/wp-content/uploads/2025/07/Google-doi-logo-moi-cho-Gemini-voi-dai-mau-cau-vong-.jpg" alt="Gemini" class="w-10 h-10 mr-2 rounded">
+            <span class="text-2xl font-bold text-purple-300">Gemini</span>
+          </h2>
+          <ul class="ml-4 list-disc text-main">
+            <li>39k / tháng</li>
+            <li>99k / 3 tháng</li>
+            <li>179k / 6 tháng</li>
+            <li>229k / năm 🎁 YouTube 1 năm</li>
+          </ul>
+        </div>
+
+        <!-- Canva -->
+        <div class="card">
+          <h2 class="flex items-center mb-4">
+            <img src="https://static-cse.canva.com/blob/1148850/image2.dd4e5b0e.png" alt="Canva" class="w-10 h-10 mr-2 rounded">
+            <span class="text-2xl font-bold text-pink-300">Canva</span>
+          </h2>
+          <p class="text-main font-semibold">Pro:</p>
+          <ul class="ml-4 list-disc text-main">
+            <li>109k / năm</li>
+            <li>279k / vĩnh viễn</li>
+          </ul>
+          <p class="mt-2 text-main font-semibold">Edu:</p>
+          <ul class="ml-4 list-disc text-main">
+            <li>89k / năm</li>
+            <li>259k / vĩnh viễn</li>
+          </ul>
+        </div>
+
+        <!-- YouTube -->
+        <div class="card">
+          <h2 class="flex items-center mb-4">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube" class="w-10 h-10 mr-2">
+            <span class="text-2xl font-bold text-red-300">YouTube Premium</span>
+          </h2>
+          <ul class="ml-4 list-disc text-main">
+            <li>29k / tháng</li>
+            <li>89k / 3 tháng</li>
+            <li>149k / 6 tháng</li>
+            <li>239k / năm</li>
+          </ul>
+        </div>
+
+        <!-- CapCut -->
+        <div class="card">
+          <h2 class="flex items-center mb-4">
+            <img src="https://i.pinimg.com/736x/80/0f/31/800f31dcd38e0b6129d6490d5df7df2c.jpg" alt="CapCut" class="w-10 h-10 mr-2 rounded bg-white p-1">
+            <span class="text-2xl font-bold text-green-300">CapCut</span>
+          </h2>
+          <p class="text-main font-semibold">Chính chủ:</p>
+          <ul class="ml-4 list-disc text-main">
+            <li>599k / năm</li>
+          </ul>
+          <p class="mt-2 text-main font-semibold">Cấp tài khoản:</p>
+          <ul class="ml-4 list-disc text-main">
+            <li>399k / 3 thiết bị / năm</li>
+            <li>329k / 2 thiết bị / năm</li>
+            <li>150k / 2 thiết bị / 3 tháng</li>
+            <li>15k / tuần</li>
+            <li>55k / tháng</li>
+          </ul>
+        </div>
+
+        <!-- Netflix -->
+        <div class="card">
+          <h2 class="flex items-center mb-4">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Netflix_icon.svg" alt="Netflix" class="w-10 h-10 mr-2">
+            <span class="text-2xl font-bold text-gray-300">Netflix</span>
+          </h2>
+          <p class="price text-2xl">79k / tháng</p>
+        </div>
+      </div>
+
+      <!-- Bảo hành -->
+      <div class="mt-10 card text-center">
+        <p class="text-lg" style="color:#ffd966;">
+          🛡️ Bảo hành trong thời gian sử dụng • Hết hạn có thể gia hạn thêm
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
